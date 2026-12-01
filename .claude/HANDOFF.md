@@ -1,5 +1,5 @@
 # Session Handoff
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-01 (logo + real details)_
 
 ## Project
 Marketing website for **Low Country Shine**, a residential window cleaning business in
@@ -10,36 +10,33 @@ auto-deploy from `main`. The domain `lowcountryshinehomeservices.com` is registe
 records change).
 
 ## Current status
-- An MVP homepage plus thank-you and 404 pages are built and pushed to `main`. Local
-  and remote are both at `2960243`, and there are no uncommitted changes.
-- Tested in headless Chromium: no console errors and no horizontal scroll at phone
-  width (390px). All pages and assets return 200 when served from `public/`.
-- **Not live yet** _(unconfirmed)_: the user planned to do the Netlify import and
-  Squarespace DNS setup with Claude in Chrome on their own computer. Whether that
-  finished is unknown, so ask the user.
-- Most business details on the site are **placeholders** (see below).
+- **Live on Netlify** (site `lcs-hpbh.netlify.app`). Squarespace DNS is correct
+  (`A @ → 75.2.60.5`, `CNAME www → lcs-hpbh.netlify.app`) and the site loads over HTTP.
+- **HTTPS not working yet** as of 2026-12-01: Netlify still served its default
+  `*.netlify.app` certificate for the custom domain. The user needs Netlify → Domain
+  management → HTTPS → Verify DNS configuration / Provision certificate. Re-check with
+  `curl -sI https://lowcountryshinehomeservices.com`.
+- Domain email is on Google Workspace (MX → aspmx.l.google.com). Keep those records.
+- Real business details, the logo and the new service list are in place (see below).
 
 ## Done this session
-- Built the site:
-  - Sections: sticky header, hero, 6 service cards, "How it works", "Why us", service
-    area, FAQ (`<details>`), quote form, footer
-  - Floating "Get a Free Quote" button on phones
-- Quote form uses **Netlify Forms** (`name="quote"`, honeypot `bot-field`,
-  redirects to `/thanks.html`).
-- Added the SEO basics:
-  - Meta description and canonical URL
-  - Open Graph image (`public/assets/og-image.png`, 1200×630, made with Playwright)
-  - LocalBusiness JSON-LD
-  - `robots.txt` and `sitemap.xml`
-  - SVG favicon/logo
-- Added `netlify.toml` with security headers, asset caching and a `/thanks` →
-  `/thanks.html` rewrite.
-- Moved all site files into `public/` and set `publish = "public"`, so repo-only files
-  (README, `.claude/`) are never served on the live site.
-- Created the `session-handoff` skill (`.claude/skills/session-handoff/SKILL.md`).
-- Gave the user a step-by-step Claude in Chrome prompt for the Netlify and Squarespace
-  setup (Netlify import → add domain with external DNS → Squarespace DNS records →
-  HTTPS → form notifications).
+- 2026-12-01: Added the user's logo (lighthouse / sun / palmetto badge, navy on cream):
+  - `assets/logo.webp` + `logo.png` (navy, transparent), `logo-cream.webp` (footer),
+    `logo-sm.webp` (header), palmetto + crescent icons (`favicon-32.png`,
+    `apple-touch-icon.png`, `icon-512.png`). Old `favicon.svg` removed.
+  - Hero now shows the logo in a sand arch badge (hidden under 960px). Thanks/404 pages
+    show the logo. New `og-image.png` uses the logo.
+  - The source image was a 1024px webp with cream paper background; cutouts were made
+    with Pillow by mapping luminance to alpha.
+- Replaced placeholders: phone (559) 217-2330, email info@lowcountryshinehomeservices.com,
+  towns Bluffton and Hilton Head Island, hours Mon–Fri 8am–5pm, payment cash / check /
+  Venmo / Zelle. JSON-LD has logo, openingHours and paymentAccepted.
+- Services are now: exterior windows (main service), interior windows, pressure
+  washing, soft washing, gutter cleaning, solar panel cleaning. Quote form checkboxes match.
+- Removed unconfirmed claims: fully insured, background-checked, 48-hour streak
+  guarantee, credit cards, "satisfaction guaranteed", "payment due on completion".
+- Earlier: built the MVP site, Netlify Forms quote form, SEO basics, `netlify.toml`,
+  publish-only-`public/`, and the `session-handoff` skill.
 
 ## Decisions & preferences
 - **Static HTML, no framework.** Simplest to host and edit, with no build step.
@@ -51,28 +48,30 @@ records change).
 - **Quote-only pricing.** No prices on the site until the user decides otherwise.
 - **Don't publish unverified claims.** Insurance, background checks, the guarantee,
   payment methods and hours must be confirmed by the user before launch.
-- Design palette (CSS variables in `public/styles.css` `:root`): navy `#0f2a3d`, marsh
-  green `#2f5d50`, sand `#f6efe3`, gold `#d9a441`. Fonts: Fraunces (headings) and Inter
-  (body).
+- **Design (revamped 2026-12-01):** premium, modern, quietly patriotic. Navy, white and a touch
+  of gold only (the old sand and marsh green are gone). Tokens are in `public/styles.css` `:root`:
+  navy `#081a33` / `#0c2546` / `#12325c`, gold `#c9a24c` (gradient `#f0d896 → #a8812f`), mist
+  `#f4f6fa`. Fonts: Instrument Serif (display, italic gold accents) + Manrope (body/UI).
+  Patriotic motifs are abstract: a star-field "canton" and faint stripes in the hero, the
+  standard section, town cards and footer, plus 5-point gold stars. No red.
+  - Signature interaction: the hero "glass" is a canvas of salt/pollen haze over the white
+    logo. Mouse hover (or touch drag) wipes it, with an auto demo swipe on first view. At 50%
+    clean it fades out and shows a "Fog it up again" button.
+  - Sections: top bar, glass header, hero, services marquee, bento services (windows
+    featured), "Pride you can see through" standard, 3 steps, town cards, FAQ, navy quote
+    section with chip checkboxes, striped footer.
+  - Footer motto "Proudly local. Proudly American." was added as brand voice. Remove it if the
+    user objects.
 - Commits so far use author "Low Country Shine <noreply@lowcountryshinehomeservices.com>"
   via `git -c user.name=... -c user.email=...`.
 
 ## Waiting on the user
-- Did the Netlify + Squarespace setup via Claude in Chrome finish? Get the
-  `.netlify.app` URL, and check whether DNS and HTTPS are verified.
-- Real business phone number.
-- Real contact email, including whether a mailbox exists on the domain.
-- Actual towns served.
-- Final service list. The domain says "home services", so they may offer more than
-  windows (pressure washing, gutters, etc.).
-- Confirmation of these claims, or edits to them:
-  - "Fully insured"
-  - "Background-checked"
-  - 48-hour streak-free guarantee
-  - Payment methods: cash, check, card
-  - Hours: Mon–Sat 8am–6pm
-- Optional: logo, real job photos (before/after), customer reviews, an "about the owner"
-  blurb, and a pricing decision.
+- HTTPS certificate provisioning in Netlify (see Current status).
+- Confirm Netlify form notifications go to info@lowcountryshinehomeservices.com.
+- Claims the user did not confirm were removed. Re-add any that are true: insured,
+  background-checked, streak guarantee, satisfaction guarantee.
+- Optional: real job photos (before/after), customer reviews, an "about the owner"
+  blurb, a pricing decision.
 
 ## Next steps
 1. Ask the user whether the Netlify and Squarespace setup is done. If not, help
@@ -88,24 +87,11 @@ records change).
    - Suggest a Google Business Profile.
 
 ## Placeholders / known issues
-- **Phone** (fake, 555 number). Three formats to replace:
-  - Display `(843) 555-0123` and link `tel:+18435550123` in `public/index.html` lines
-    ~54, 76, 245, 304 and in `public/thanks.html` line ~22
-  - JSON-LD `+1-843-555-0123` in `public/index.html` line ~30
-- **Email** `hello@lowcountryshinehomeservices.com` (no confirmed mailbox) in
-  `public/index.html` lines ~31 (JSON-LD), 246 and 305.
-- **Service area** (guessed Charleston-area towns):
-  - JSON-LD `areaServed` in `public/index.html` line ~32
-  - The "Proudly serving the Lowcountry" list in the `#area` section
-  - The hero eyebrow "Lowcountry, SC"
-- **Unconfirmed claims** in `public/index.html`:
-  - Hero badges (~line 78–80)
-  - "Why us" list (~174–177)
-  - FAQ payment answer (~231)
-  - Hours (~247)
-- `og-image.png` is generated art, not a real photo, so regenerate it if the
-  branding changes.
-- Line numbers are approximate. Search with `grep -n "555-0123\|hello@" public/*.html`.
+- No placeholders left. Check with
+  `grep -rn "555\|843\|hello@\|Charleston" public`.
+- The logo reads "Window Cleaning" while the site also offers pressure/soft washing,
+  gutters and solar. That's fine since windows are the main service.
+- The phone number has a 559 (California) area code. The user supplied it, so it's correct.
 
 ## Environment & access notes
 - Work happens in Claude Code cloud sessions. The repo was attached with `add_repo`
