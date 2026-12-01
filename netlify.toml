@@ -1,7 +1,7 @@
 # Netlify configuration for Low Country Shine
-# Plain static site: no build step, publish the repo root.
+# Plain static site: no build step. Only the public/ folder is published.
 [build]
-  publish = "."
+  publish = "public"
   command = ""
 
 [[headers]]

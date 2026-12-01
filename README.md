@@ -10,18 +10,22 @@ https://lowcountryshinehomeservices.com.
   *Forms → quote*, and you can turn on email notifications there.
 
 ## Files
+Only the `public/` folder is published to the web. Everything else in the repo
+(README, Claude skills, handoff notes) stays private to the repo.
+
 | File | Purpose |
 |------|---------|
-| `index.html` | The home page (all sections) |
-| `styles.css` | All styling (colors are at the top under `:root`) |
-| `script.js` | Mobile menu and small interactions |
-| `thanks.html` | Page shown after someone submits the quote form |
-| `404.html` | "Page not found" page |
-| `assets/` | Logo/favicon and social share image |
-| `netlify.toml` | Netlify settings |
+| `public/index.html` | The home page (all sections) |
+| `public/styles.css` | All styling (colors are at the top under `:root`) |
+| `public/script.js` | Mobile menu and small interactions |
+| `public/thanks.html` | Page shown after someone submits the quote form |
+| `public/404.html` | "Page not found" page |
+| `public/assets/` | Logo/favicon and social share image |
+| `netlify.toml` | Netlify settings (publishes `public/`) |
+| `.claude/skills/` | Claude Code skills for working on this repo |
 
 ## Preview locally
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8080 --directory public
 ```
 Then open http://localhost:8080.
