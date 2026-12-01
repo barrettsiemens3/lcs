@@ -61,7 +61,7 @@ const canvas = glass && glass.querySelector('.glass-grime');
 const ctx = canvas && canvas.getContext && canvas.getContext('2d');
 if (glass && ctx) {
   const resetBtn = glass.querySelector('.glass-reset');
-  let w = 0, h = 0, dpr = 1, last = null, touched = false, done = false, checkTimer = 0;
+  let w = 0, h = 0, dpr = 1, last = null, touched = false, done = false, checkTimer = 0, down = false, brush = 0.2;
 
   // Small seeded random so the grime looks the same each time
   let seed = 7;
@@ -117,7 +117,7 @@ if (glass && ctx) {
     ctx.strokeStyle = '#000';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = w * 0.2;
+    ctx.lineWidth = w * brush;
     ctx.shadowColor = '#000';
     ctx.shadowBlur = 10 * dpr;
     ctx.beginPath();
@@ -159,16 +159,30 @@ if (glass && ctx) {
     return { x: (e.clientX - r.left) * dpr, y: (e.clientY - r.top) * dpr };
   };
 
-  canvas.addEventListener('pointerdown', (e) => { touched = true; glass.classList.add('wiping'); last = point(e); wipe(last, last); });
-  canvas.addEventListener('pointermove', (e) => {
-    // Mouse wipes on hover; touch and pen wipe while pressed
-    if (e.pointerType !== 'mouse' && !e.pressure) return;
-    const p = point(e);
+  canvas.addEventListener('pointerdown', (e) => {
+    down = true;
+    brush = e.pointerType === 'mouse' ? 0.2 : 0.26; // a wider squeegee for fingers
+    if (e.pointerType !== 'mouse' && canvas.setPointerCapture) {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    }
     touched = true; glass.classList.add('wiping');
-    if (last) wipe(last, p);
-    last = p;
+    last = point(e); wipe(last, last);
   });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => canvas.addEventListener(t, () => { last = null; }));
+  canvas.addEventListener('pointermove', (e) => {
+    // Mouse wipes on hover; touch and pen wipe while the finger or pen is down.
+    // (Don't rely on e.pressure: many phones, iPhones included, report 0 for touch.)
+    if (e.pointerType !== 'mouse' && !down) return;
+    const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    (events.length ? events : [e]).forEach((ev) => {
+      const p = point(ev);
+      if (last) wipe(last, p);
+      last = p;
+    });
+    touched = true; glass.classList.add('wiping');
+  });
+  const lift = () => { down = false; last = null; };
+  ['pointerup', 'pointercancel'].forEach((t) => canvas.addEventListener(t, lift));
+  canvas.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') last = null; });
   if (resetBtn) resetBtn.addEventListener('click', reset);
 
   drawGrime();
