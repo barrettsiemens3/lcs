@@ -12,12 +12,13 @@ records change).
 ## Current status
 - **Live on Netlify** (site `lcs-hpbh.netlify.app`). Squarespace DNS is correct
   (`A @ → 75.2.60.5`, `CNAME www → lcs-hpbh.netlify.app`) and the site loads over HTTP.
-- **HTTPS not working yet** as of 2026-12-01: Netlify still served its default
-  `*.netlify.app` certificate for the custom domain. The user needs Netlify → Domain
-  management → HTTPS → Verify DNS configuration / Provision certificate. Re-check with
-  `curl -sI https://lowcountryshinehomeservices.com`.
+- **HTTPS works** (verified 2026-12-01). http and www both 301-redirect to
+  https://lowcountryshinehomeservices.com.
 - Domain email is on Google Workspace (MX → aspmx.l.google.com). Keep those records.
-- Real business details, the logo and the new service list are in place (see below).
+- Real business details, the logo, the new service list and the premium redesign are live
+  (commit `d8c5121`).
+- Pushing from the user's Mac works: GitHub credentials are stored in the macOS Keychain
+  (HTTPS remote).
 
 ## Done this session
 - 2026-12-01: Added the user's logo (lighthouse / sun / palmetto badge, navy on cream):
@@ -66,7 +67,6 @@ records change).
   via `git -c user.name=... -c user.email=...`.
 
 ## Waiting on the user
-- HTTPS certificate provisioning in Netlify (see Current status).
 - Confirm Netlify form notifications go to info@lowcountryshinehomeservices.com.
 - Claims the user did not confirm were removed. Re-add any that are true: insured,
   background-checked, streak guarantee, satisfaction guarantee.
