@@ -16,13 +16,12 @@ records change).
   publish `main` / `/docs` with no workflow. (A workflow push was rejected: the Keychain
   token lacks the `workflow` scope.) `docs/.nojekyll` skips Jekyll. The repo
   `barrettsiemens3/lcs` is public, so Pages is free.
-- User still needs to: (1) repo Settings → Pages → Source "Deploy from a branch", `main` / `/docs`, custom domain
-  `lowcountryshinehomeservices.com`, Enforce HTTPS; (2) Squarespace DNS: replace
-  `A @ → 75.2.60.5` with GitHub's four A records (185.199.108.153, .109.153, .110.153,
-  .111.153) and set `CNAME www → barrettsiemens3.github.io`; (3) get a Web3Forms access
-  key for info@lowcountryshinehomeservices.com and put it in the form's `access_key`
-  field (placeholder `YOUR_WEB3FORMS_ACCESS_KEY` until then; the form shows a
-  "call or email us" message if sending fails).
+- **Setup done 2026-12-04 (via Claude in Chrome):** Pages source `main` / `/docs`, custom
+  domain set (GitHub committed `docs/CNAME`). Squarespace DNS: four A records `@` →
+  185.199.108–111.153, `CNAME www → barrettsiemens3.github.io`; old Netlify A record
+  deleted. Web3Forms form "Low Country Shine Quote Form" created under the user's
+  account; its access key is in `docs/index.html`. Still to do: tick Enforce HTTPS once
+  GitHub's DNS check passes, and test a live form submission.
 - Quote form now uses **Web3Forms** (JS fetch in `script.js` joins the service checkboxes
   into one line, then goes to `/thanks`). Netlify Forms is gone.
 - GitHub Pages can't send the custom security headers from `netlify.toml`; accepted.
