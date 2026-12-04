@@ -76,7 +76,7 @@ everything is pushed.
 ```
 
 Writing rules:
-- **Be specific.** Write "Phone number in `public/index.html` (8 places) is placeholder
+- **Be specific.** Write "Phone number in `docs/index.html` (8 places) is placeholder
   (843) 555-0123", not "update contact info".
 - **Facts only.** Mark anything unconfirmed as _(unconfirmed)_.
 - **Never include secrets:** no tokens, passwords, API keys or private keys. Note only
@@ -102,7 +102,7 @@ and tell the user. Don't commit them silently. If pushing fails, say so plainly 
 show the handoff content in chat so it isn't lost.
 
 Before pushing, make sure the handoff can't end up published on the live website. In
-this repo, only `public/` is deployed, so `.claude/` is safe.
+this repo, only `docs/` is deployed, so `.claude/` is safe.
 
 ## Step 4: Give the user the continue prompt
 

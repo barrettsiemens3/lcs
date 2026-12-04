@@ -216,3 +216,39 @@ if (glass && ctx) {
     demo.observe(glass);
   }
 }
+
+// Quote form: send to Web3Forms with fetch so the service checkboxes arrive as one
+// line, then go to the thank-you page. Without JS, the form still posts normally.
+const quoteForm = document.getElementById('quote-form');
+if (quoteForm) {
+  const status = document.getElementById('form-status');
+  const button = quoteForm.querySelector('button[type="submit"]');
+  const fail = () => {
+    status.textContent = "Sorry, that didn't send. Please call (559) 217-2330 or email info@lowcountryshinehomeservices.com.";
+    button.disabled = false;
+  };
+  quoteForm.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const data = new FormData(quoteForm);
+    const services = data.getAll('services');
+    data.delete('services');
+    data.set('services', services.join(', ') || 'None selected');
+    const payload = Object.fromEntries(data);
+    if (!payload.botcheck) delete payload.botcheck;
+    delete payload.redirect;
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.success) window.location.href = '/thanks';
+      else fail();
+    } catch {
+      fail();
+    }
+  });
+}

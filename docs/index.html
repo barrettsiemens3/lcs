@@ -347,9 +347,13 @@
           </ul>
         </div>
 
-        <form class="quote-form reveal" name="quote" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="quote">
-          <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <form class="quote-form reveal" id="quote-form" name="quote" method="POST" action="https://api.web3forms.com/submit">
+          <!-- Web3Forms access key: get one free at web3forms.com using info@lowcountryshinehomeservices.com -->
+          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New quote request from lowcountryshinehomeservices.com">
+          <input type="hidden" name="from_name" value="Low Country Shine website">
+          <input type="hidden" name="redirect" value="https://lowcountryshinehomeservices.com/thanks">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="field-row">
             <label>Name<input type="text" name="name" autocomplete="name" required></label>
@@ -381,7 +385,7 @@
           </fieldset>
           <label>Anything else we should know?<textarea name="message" rows="3"></textarea></label>
           <button type="submit" class="btn btn-gold btn-block">Send My Quote Request <svg class="i-arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p class="form-note">We'll never share your info.</p>
+          <p class="form-note" id="form-status" role="status" aria-live="polite">We'll never share your info.</p>
         </form>
       </div>
     </section>

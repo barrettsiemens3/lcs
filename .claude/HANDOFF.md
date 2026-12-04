@@ -1,5 +1,5 @@
 # Session Handoff
-_Last updated: 2026-12-01 (logo + real details)_
+_Last updated: 2026-12-04 (moved hosting from Netlify to GitHub Pages)_
 
 ## Project
 Marketing website for **Low Country Shine**, a residential window cleaning business in
@@ -10,15 +10,25 @@ auto-deploy from `main`. The domain `lowcountryshinehomeservices.com` is registe
 records change).
 
 ## Current status
-- **Live on Netlify** (site `lcs-hpbh.netlify.app`). Squarespace DNS is correct
-  (`A @ → 75.2.60.5`, `CNAME www → lcs-hpbh.netlify.app`) and the site loads over HTTP.
-- **HTTPS works** (verified 2026-12-01). http and www both 301-redirect to
-  https://lowcountryshinehomeservices.com.
+- **Netlify account suspended (found 2026-12-04).** The site `lcs-hpbh` went 404 and the
+  user can't log in. User may appeal to Netlify support; we moved hosting anyway.
+- **Moving to GitHub Pages.** The site folder was renamed `docs/` → `docs/` so Pages can
+  publish `main` / `/docs` with no workflow. (A workflow push was rejected: the Keychain
+  token lacks the `workflow` scope.) `docs/.nojekyll` skips Jekyll. The repo
+  `barrettsiemens3/lcs` is public, so Pages is free.
+- User still needs to: (1) repo Settings → Pages → Source "Deploy from a branch", `main` / `/docs`, custom domain
+  `lowcountryshinehomeservices.com`, Enforce HTTPS; (2) Squarespace DNS: replace
+  `A @ → 75.2.60.5` with GitHub's four A records (185.199.108.153, .109.153, .110.153,
+  .111.153) and set `CNAME www → barrettsiemens3.github.io`; (3) get a Web3Forms access
+  key for info@lowcountryshinehomeservices.com and put it in the form's `access_key`
+  field (placeholder `YOUR_WEB3FORMS_ACCESS_KEY` until then; the form shows a
+  "call or email us" message if sending fails).
+- Quote form now uses **Web3Forms** (JS fetch in `script.js` joins the service checkboxes
+  into one line, then goes to `/thanks`). Netlify Forms is gone.
+- GitHub Pages can't send the custom security headers from `netlify.toml`; accepted.
 - Domain email is on Google Workspace (MX → aspmx.l.google.com). Keep those records.
-- Real business details, the logo, the new service list and the premium redesign are live
-  (commit `d8c5121`).
 - Pushing from the user's Mac works: GitHub credentials are stored in the macOS Keychain
-  (HTTPS remote).
+  (HTTPS remote). `gh` and `node` are not installed.
 
 ## Done this session
 - 2026-12-01: Added the user's logo (lighthouse / sun / palmetto badge, navy on cream):
@@ -37,11 +47,11 @@ records change).
 - Removed unconfirmed claims: fully insured, background-checked, 48-hour streak
   guarantee, credit cards, "satisfaction guaranteed", "payment due on completion".
 - Earlier: built the MVP site, Netlify Forms quote form, SEO basics, `netlify.toml`,
-  publish-only-`public/`, and the `session-handoff` skill.
+  publish-only-`public/` (now `docs/`), and the `session-handoff` skill.
 
 ## Decisions & preferences
 - **Static HTML, no framework.** Simplest to host and edit, with no build step.
-- **Publish only `public/`.** Keeps handoff notes and skills off the public web. Keep
+- **Publish only `docs/`** (was `docs/` until 2026-12-04). Keeps handoff notes and skills off the public web. Keep
   it this way.
 - **Domain stays registered at Squarespace.** Use Netlify's external-DNS records rather
   than transferring the domain or switching to Netlify DNS. The user wants the Squarespace
@@ -50,7 +60,7 @@ records change).
 - **Don't publish unverified claims.** Insurance, background checks, the guarantee,
   payment methods and hours must be confirmed by the user before launch.
 - **Design (revamped 2026-12-01):** premium, modern, quietly patriotic. Navy, white and a touch
-  of gold only (the old sand and marsh green are gone). Tokens are in `public/styles.css` `:root`:
+  of gold only (the old sand and marsh green are gone). Tokens are in `docs/styles.css` `:root`:
   navy `#081a33` / `#0c2546` / `#12325c`, gold `#c9a24c` (gradient `#f0d896 → #a8812f`), mist
   `#f4f6fa`. Fonts: Instrument Serif (display, italic gold accents) + Manrope (body/UI).
   Patriotic motifs are abstract: a star-field "canton" and faint stripes in the hero, the
@@ -88,7 +98,7 @@ records change).
 
 ## Placeholders / known issues
 - No placeholders left. Check with
-  `grep -rn "555\|843\|hello@\|Charleston" public`.
+  `grep -rn "555\|843\|hello@\|Charleston" docs`.
 - The logo reads "Window Cleaning" while the site also offers pressure/soft washing,
   gutters and solar. That's fine since windows are the main service.
 - The phone number has a 559 (California) area code. The user supplied it, so it's correct.
@@ -105,8 +115,8 @@ records change).
   Squarespace account steps are done by the user (or by Claude in Chrome on their
   machine).
 - Deploy flow: push to `main` → Netlify auto-builds from `netlify.toml`
-  (publish `public/`, no build command).
-- Local preview: `python3 -m http.server 8080 --directory public`. Playwright and
+  (publish `docs/`, no build command).
+- Local preview: `python3 -m http.server 8080 --directory docs`. Playwright and
   Chromium are pre-installed for screenshots.
 - Expected Netlify DNS records for Squarespace: `A @ → 75.2.60.5` and
   `CNAME www → <site>.netlify.app`. Use whatever Netlify's UI shows if it differs.
@@ -114,14 +124,14 @@ records change).
   records.
 
 ## Key files
-- `public/index.html`: entire homepage, including the JSON-LD business info and the
+- `docs/index.html`: entire homepage, including the JSON-LD business info and the
   quote form.
-- `public/styles.css`: all styles (design tokens in `:root`, responsive rules at the
+- `docs/styles.css`: all styles (design tokens in `:root`, responsive rules at the
   bottom).
-- `public/script.js`: mobile menu, footer year, hides the floating CTA near the form.
-- `public/thanks.html`, `public/404.html`: simple pages that share `styles.css`.
-- `public/assets/`: `favicon.svg` (logo mark) and `og-image.png` (social share).
-- `public/robots.txt`, `public/sitemap.xml`: SEO.
+- `docs/script.js`: mobile menu, footer year, hides the floating CTA near the form.
+- `docs/thanks.html`, `docs/404.html`: simple pages that share `styles.css`.
+- `docs/assets/`: `favicon.svg` (logo mark) and `og-image.png` (social share).
+- `docs/robots.txt`, `docs/sitemap.xml`: SEO.
 - `netlify.toml`: publish dir, headers, `/thanks` rewrite.
 - `README.md`: owner-facing overview.
 - `.claude/skills/session-handoff/SKILL.md`: this handoff skill.
